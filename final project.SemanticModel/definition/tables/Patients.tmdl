@@ -1,0 +1,122 @@
+table Patients
+	lineageTag: ff920f3d-bf68-46f5-a71b-738d5def3b3b
+
+	measure Total_Patients = DISTINCTCOUNT(Patients[PatientID])
+		formatString: 0
+		lineageTag: c414c46f-ffcb-453e-a40a-a0c15b8164dc
+
+	measure InsuranceClaims =
+			
+			CALCULATE(
+			    COUNTROWS(Patients),
+			    Patients[Insurance] <> "None"
+			)
+		formatString: 0
+		lineageTag: 6ca4cc11-0e8e-4be0-8baf-c172ef8d890e
+
+	column PatientID
+		dataType: string
+		lineageTag: e9cfce5d-c884-4784-abed-271b87fe3934
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientName
+		dataType: string
+		lineageTag: e9e517f2-98f3-4edf-9fa3-0c3d805a169c
+		summarizeBy: none
+		sourceColumn: PatientName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 03b64761-cfec-467c-aaea-8c2ab160f1f2
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: f3a5332c-3b41-48d8-8e67-efa6effd20a3
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Patients","TableItemName":"Age (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column City
+		dataType: string
+		lineageTag: b1490789-e3cd-48bb-aff6-9a5b0fc5ef71
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Insurance
+		dataType: string
+		lineageTag: 4e969eb6-187f-4b69-9c34-a55b066a3408
+		summarizeBy: none
+		sourceColumn: Insurance
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Age (bins)' =
+			IF(
+				ISBLANK('Patients'[Age]),
+				BLANK(),
+				INT('Patients'[Age] / 10) * 10
+			)
+		formatString: 0
+		lineageTag: 8a8998d1-bd44-4536-92cd-e1be199ffe7f
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Patients"
+				          }
+				        },
+				        "Property": "Age"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 10.0,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"p","Entity":"Patients"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Age"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"p"}},"Property":"Age"}},"Size":10.0}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Patients = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ADMIN\OneDrive\Desktop\POWER BI\projects\Smart_Hospital_Management_Dataset.xlsx"), null, true),
+				    Patients_Sheet = Source{[Item="Patients",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Patients_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"PatientID", type text}, {"PatientName", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"City", type text}, {"Insurance", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"PatientID"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"PatientID"})
+				in
+				    #"Removed Errors"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

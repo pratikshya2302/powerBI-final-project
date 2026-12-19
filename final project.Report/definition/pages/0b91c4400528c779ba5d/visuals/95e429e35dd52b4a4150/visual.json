@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "95e429e35dd52b4a4150",
+  "position": {
+    "x": 412.28676382495729,
+    "y": 446.62636074113823,
+    "z": 17000,
+    "height": 586.84210526315792,
+    "width": 1072.8008250074006,
+    "tabOrder": 15000
+  },
+  "visualGroup": {
+    "displayName": "apollo",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

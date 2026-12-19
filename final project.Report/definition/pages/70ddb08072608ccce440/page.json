@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "70ddb08072608ccce440",
+  "displayName": "DEPARTMENT DASHBOARD",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}

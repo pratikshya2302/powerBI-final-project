@@ -1,0 +1,75 @@
+table Doctors
+	lineageTag: 7523374a-a13f-4521-be66-0259a38f2e7f
+
+	measure Total_Doctors = DISTINCTCOUNT(Doctors[DoctorID])
+		formatString: 0
+		lineageTag: 09b79636-24fe-4227-a2b4-ef893fe11d9a
+
+	column DoctorID
+		dataType: string
+		lineageTag: d5824b1e-21a1-4241-8eec-2770817cdd72
+		summarizeBy: none
+		sourceColumn: DoctorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoctorName
+		dataType: string
+		lineageTag: 2c6d8a09-5c47-4f65-a04c-7a061617a2ec
+		summarizeBy: none
+		sourceColumn: DoctorName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Specialization
+		dataType: string
+		lineageTag: 3b5b569e-2ca3-4a36-a540-eae3fcebcbf3
+		summarizeBy: none
+		sourceColumn: Specialization
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: string
+		lineageTag: bd2589d9-ced0-411a-92b1-c6563306a30b
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Experience
+		dataType: int64
+		formatString: 0
+		lineageTag: 24571f35-2b7d-4bf8-9b77-b6dd1af670d1
+		summarizeBy: sum
+		sourceColumn: Experience
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fee
+		dataType: int64
+		formatString: 0
+		lineageTag: 8272038f-42e3-4390-857e-9c8e884ce99f
+		summarizeBy: sum
+		sourceColumn: Fee
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Doctors = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ADMIN\OneDrive\Desktop\POWER BI\projects\Smart_Hospital_Management_Dataset.xlsx"), null, true),
+				    Doctors_Sheet = Source{[Item="Doctors",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Doctors_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"DoctorID", type text}, {"DoctorName", type text}, {"Specialization", type text}, {"BranchID", type text}, {"Experience", Int64.Type}, {"Fee", Int64.Type}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"DoctorID"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"DoctorID"})
+				in
+				    #"Removed Errors"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

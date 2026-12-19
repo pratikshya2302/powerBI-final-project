@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "836dc4e2b583d3087da3",
+  "position": {
+    "x": 569.4089794537922,
+    "y": 189.80299315126408,
+    "z": 16000,
+    "height": 1210.6912524181773,
+    "width": 1266.3904625010571,
+    "tabOrder": 12000
+  },
+  "visualGroup": {
+    "displayName": "CONSULT",
+    "groupMode": "ScaleMode"
+  },
+  "isHidden": true
+}

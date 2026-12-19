@@ -1,0 +1,43 @@
+relationship AutoDetected_7408b2cc-58e3-479c-8067-d9e6dfec7150
+	fromColumn: Appointments.PatientID
+	toColumn: Patients.PatientID
+
+relationship AutoDetected_2235bb77-92c3-4713-8c74-62419871bd3f
+	fromColumn: Billing.PatientID
+	toColumn: Patients.PatientID
+
+relationship AutoDetected_90c5319f-eb19-42da-b5d3-7d387167bb47
+	fromColumn: Feedback.PatientID
+	toColumn: Patients.PatientID
+
+relationship AutoDetected_f33d8bfd-7460-4db2-aaf9-83afbfb4c385
+	fromColumn: Appointments.DoctorID
+	toColumn: Doctors.DoctorID
+
+relationship 5f8753d4-03de-4c9d-9a9b-183f5bfd66df
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Appointments.AppointmentDate
+	toColumn: LocalDateTable_6708a1c0-3f79-4d61-bbed-555a8e6b61bd.Date
+
+relationship 97475563-04bc-944b-1124-5b2702bffa03
+	fromColumn: Patients.City
+	toColumn: Branches.City
+
+relationship f8a726a6-a97b-306a-2ebb-9696e212ffc7
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Doctors.BranchID
+	toColumn: Billing.BranchID
+
+relationship 7c23aeb2-fb94-7899-b2dc-fa8b9e0cc629
+	isActive: false
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: Appointments.BranchID
+	toColumn: Billing.BranchID
+
+relationship b4713021-3b52-416a-b575-9742a2c21066
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Billing.BillDate
+	toColumn: LocalDateTable_fa6362d2-8c8f-46ee-99d9-beb40da76c53.Date
+

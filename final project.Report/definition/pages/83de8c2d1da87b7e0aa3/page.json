@@ -1,0 +1,74 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "83de8c2d1da87b7e0aa3",
+  "displayName": "DOCTOR DASHBOARD",
+  "displayOption": "FitToPage",
+  "height": 1400,
+  "width": 2300,
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ff95c12ec5a3c2520176",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Feedback"
+              }
+            },
+            "Property": "DoctorRating"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "Drillthrough"
+      }
+    ]
+  },
+  "pageBinding": {
+    "name": "efd14db9ad7b0c61599d",
+    "type": "Drillthrough",
+    "parameters": [
+      {
+        "name": "d5240140eb700c47e4b7",
+        "boundFilter": "ff95c12ec5a3c2520176",
+        "asAggregation": true,
+        "fieldExpr": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Feedback"
+              }
+            },
+            "Property": "DoctorRating"
+          }
+        }
+      }
+    ]
+  },
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F9F8F8'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "41D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+table Billing
+	lineageTag: 900d4b85-b63e-407f-984a-89093f135ccb
+
+	measure revenue = SUM(Billing[Total])
+		formatString: 0
+		lineageTag: 7e2617c5-57e7-49a4-b427-dc23fb18b002
+
+	column BillID
+		dataType: string
+		lineageTag: 8e74d2c5-72ec-4ea0-8eae-5978be2f78ae
+		summarizeBy: none
+		sourceColumn: BillID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientID
+		dataType: string
+		lineageTag: 7267c899-cbc8-48c5-ac6a-8ccfb09fd165
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: string
+		lineageTag: 88eeb895-b651-479e-9716-a12416f7b808
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BillDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: bc386d3e-1137-4e15-9ce0-82111c593f33
+		summarizeBy: none
+		sourceColumn: BillDate
+
+		variation Variation
+			isDefault
+			relationship: b4713021-3b52-416a-b575-9742a2c21066
+			defaultHierarchy: LocalDateTable_fa6362d2-8c8f-46ee-99d9-beb40da76c53.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Consultation
+		dataType: int64
+		formatString: 0
+		lineageTag: 5bc86053-39ca-4b4d-947c-a91ce308c7a7
+		summarizeBy: sum
+		sourceColumn: Consultation
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lab
+		dataType: int64
+		formatString: 0
+		lineageTag: 8368cfad-ce41-43b3-86e7-153b5af7765f
+		summarizeBy: sum
+		sourceColumn: Lab
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pharmacy
+		dataType: int64
+		formatString: 0
+		lineageTag: 4c79394e-2209-4079-942a-370a1293a1ac
+		summarizeBy: sum
+		sourceColumn: Pharmacy
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total
+		dataType: int64
+		formatString: 0
+		lineageTag: 3564dc30-761a-476b-bded-f018eb41e52e
+		summarizeBy: sum
+		sourceColumn: Total
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMode
+		dataType: string
+		lineageTag: e41a9558-82b0-45aa-8ae2-e884f2e5d4c9
+		summarizeBy: none
+		sourceColumn: PaymentMode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Billing = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ADMIN\OneDrive\Desktop\POWER BI\projects\Smart_Hospital_Management_Dataset.xlsx"), null, true),
+				    Billing_Sheet = Source{[Item="Billing",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Billing_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"BillID", type text}, {"PatientID", type text}, {"BranchID", type text}, {"BillDate", Int64.Type}, {"Consultation", Int64.Type}, {"Lab", Int64.Type}, {"Pharmacy", Int64.Type}, {"Total", Int64.Type}, {"PaymentMode", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"BillID"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"BillID"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Errors",{{"BillDate", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

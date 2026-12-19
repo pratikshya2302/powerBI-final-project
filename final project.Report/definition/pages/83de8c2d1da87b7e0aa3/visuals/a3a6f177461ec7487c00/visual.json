@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a3a6f177461ec7487c00",
+  "position": {
+    "x": 0,
+    "y": 0,
+    "z": 1000,
+    "height": 1133.379217117382,
+    "width": 1266.3904625010571,
+    "tabOrder": 9002
+  },
+  "visualGroup": {
+    "displayName": "consult",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "836dc4e2b583d3087da3"
+}

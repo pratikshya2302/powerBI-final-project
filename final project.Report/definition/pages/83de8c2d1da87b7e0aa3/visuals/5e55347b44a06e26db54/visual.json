@@ -1,0 +1,16 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "5e55347b44a06e26db54",
+  "position": {
+    "x": 572.52050393168179,
+    "y": 220.91823793015982,
+    "z": 13000,
+    "height": 1145.0410078633636,
+    "width": 1260.1674135452779,
+    "tabOrder": 16000
+  },
+  "visualGroup": {
+    "displayName": "doc det",
+    "groupMode": "ScaleMode"
+  }
+}

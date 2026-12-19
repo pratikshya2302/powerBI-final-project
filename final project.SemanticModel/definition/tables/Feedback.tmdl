@@ -1,0 +1,110 @@
+table Feedback
+	lineageTag: cc2282b2-971e-4e68-975d-800f6b1e123b
+
+	measure 'Patient Satisfaction' =
+			
+			AVERAGEX(
+			    Feedback,
+			    (
+			        Feedback[DoctorRating] +
+			        Feedback[ServiceRating] +
+			        Feedback[Cleanliness]
+			    ) / 3
+			)
+		lineageTag: 40a7f9f6-8e1c-45b8-9be6-0c8d909a0c06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure SuccessRate =
+			
+			DIVIDE(
+			CALCULATE(
+			COUNTROWS(Appointments),
+			Appointments[Status]="Completed"
+			),
+			COUNTROWS(Appointments)
+			)
+		lineageTag: e323530e-7e1b-4d2d-8b5a-b2cdce655672
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Doctor Rank' =
+			
+			RANKX(
+			ALL(Doctors[DoctorName]),
+			[revenue],
+			,
+			DESC
+			)
+		formatString: 0
+		lineageTag: 59e05f01-acf2-4997-b40e-a37e64a62a7a
+
+	column FeedbackID
+		dataType: string
+		lineageTag: ad303984-3bc7-43ae-8879-156b3fdb23ac
+		summarizeBy: none
+		sourceColumn: FeedbackID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientID
+		dataType: string
+		lineageTag: c4d319ef-d47a-464a-9f6c-58b9fbeaf934
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoctorRating
+		dataType: int64
+		formatString: 0
+		lineageTag: 2b7cfe53-ed7c-4220-a71d-53bf3a82e958
+		summarizeBy: sum
+		sourceColumn: DoctorRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column ServiceRating
+		dataType: int64
+		formatString: 0
+		lineageTag: 6c1aca11-7e32-4c4a-a895-4561521d2da6
+		summarizeBy: sum
+		sourceColumn: ServiceRating
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cleanliness
+		dataType: int64
+		formatString: 0
+		lineageTag: a2ac454c-7cd5-4e50-a487-d2fc8e6e2e6e
+		summarizeBy: sum
+		sourceColumn: Cleanliness
+
+		annotation SummarizationSetBy = Automatic
+
+	column Recommendation
+		dataType: string
+		lineageTag: 337098b6-c032-427d-9fa2-a19183489bf2
+		summarizeBy: none
+		sourceColumn: Recommendation
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Feedback = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ADMIN\OneDrive\Desktop\POWER BI\projects\Smart_Hospital_Management_Dataset.xlsx"), null, true),
+				    Feedback_Sheet = Source{[Item="Feedback",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Feedback_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"FeedbackID", type text}, {"PatientID", type text}, {"DoctorRating", Int64.Type}, {"ServiceRating", Int64.Type}, {"Cleanliness", Int64.Type}, {"Recommendation", type text}}),
+				    #"Removed Duplicates" = Table.Distinct(#"Changed Type", {"FeedbackID"}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Removed Duplicates", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"FeedbackID"})
+				in
+				    #"Removed Errors"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

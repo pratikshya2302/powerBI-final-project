@@ -1,0 +1,121 @@
+table Appointments
+	lineageTag: bb64a665-1a8f-46dd-8306-7b89eb055586
+
+	measure appointments = COUNT(Appointments[AppointmentID])
+		formatString: 0
+		lineageTag: ed89ae0e-beb2-4814-8c74-a35e7033aa18
+
+	measure scheduled = CALCULATE(COUNTROWS(Appointments),FILTER(Appointments,Appointments[Status]="Pending"))
+		formatString: 0
+		lineageTag: 9bff0392-767c-4c19-812d-3f7a3246ebdf
+
+	measure cancelled = CALCULATE(COUNTROWS(Appointments),FILTER(Appointments,Appointments[Status]="Cancelled"))
+		formatString: 0
+		lineageTag: 0a6ee93c-076a-409a-bd31-d6bb634a06b0
+
+	measure completed = CALCULATE(COUNTROWS(Appointments),FILTER(Appointments,Appointments[Status]="Completed"))
+		formatString: 0
+		lineageTag: 7d252cc8-376b-4109-8802-3ce86854c6da
+
+	measure PENDING_BILLS = CALCULATE(COUNT(Billing[BillID]),Appointments[Status]="Pending")
+		formatString: 0
+		lineageTag: 23799523-da09-443b-a5e8-3ef62691ee0f
+
+	measure PENDING_BILL_amt = CALCULATE(SUM(Billing[Total]),Appointments[Status]="Pending")
+		formatString: 0
+		lineageTag: 090adb62-435b-4c9c-86f1-096512b2c4b9
+
+	measure avg_bill = AVERAGE(Billing[Total])
+		lineageTag: 7ddd0c87-c7c9-4151-90a9-68f97dc6b129
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AppointmentID
+		dataType: string
+		lineageTag: fb957ebf-4fea-4ea0-a127-88d576da888b
+		summarizeBy: none
+		sourceColumn: AppointmentID
+
+		annotation SummarizationSetBy = Automatic
+
+	column PatientID
+		dataType: string
+		lineageTag: e43e00d6-3249-46b7-9e10-a29a44362d8d
+		summarizeBy: none
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column DoctorID
+		dataType: string
+		lineageTag: 73a46faf-56f3-439a-bef2-c90eadc4604e
+		summarizeBy: none
+		sourceColumn: DoctorID
+
+		annotation SummarizationSetBy = Automatic
+
+	column BranchID
+		dataType: string
+		lineageTag: 03dd95de-84a6-4c9b-a5ec-e2429486bde8
+		summarizeBy: none
+		sourceColumn: BranchID
+
+		annotation SummarizationSetBy = Automatic
+
+	column AppointmentDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8d58d439-202a-4e16-b7b6-c0433f5ff5f2
+		summarizeBy: none
+		sourceColumn: AppointmentDate
+
+		variation Variation
+			isDefault
+			relationship: 5f8753d4-03de-4c9d-9a9b-183f5bfd66df
+			defaultHierarchy: LocalDateTable_6708a1c0-3f79-4d61-bbed-555a8e6b61bd.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Department
+		dataType: string
+		lineageTag: 0d41c5c9-3c99-40e5-868b-706ca3c8ac4b
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: e3a0a4b3-2e39-45b6-9bd5-544a6ba49cc8
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column dayofweek = FORMAT(Appointments[AppointmentDate],"dddd")
+		lineageTag: f71639fb-5282-49f0-b20c-78067e8ec376
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Appointments = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\ADMIN\OneDrive\Desktop\POWER BI\projects\Smart_Hospital_Management_Dataset.xlsx"), null, true),
+				    Appointments_Sheet = Source{[Item="Appointments",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(Appointments_Sheet, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"AppointmentID", type text}, {"PatientID", type text}, {"DoctorID", type text}, {"BranchID", type text}, {"AppointmentDate", Int64.Type}, {"Department", type text}, {"Status", type text}}),
+				    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+				    #"Removed Errors" = Table.RemoveRowsWithErrors(#"Removed Blank Rows", {"AppointmentID"}),
+				    #"Removed Duplicates" = Table.Distinct(#"Removed Errors", {"AppointmentID"}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Removed Duplicates",{{"AppointmentDate", type date}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

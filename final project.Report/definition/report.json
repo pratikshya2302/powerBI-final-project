@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
+  "themeCollection": {
+    "baseTheme": {
+      "name": "CY26SU05",
+      "reportVersionAtImport": {
+        "visual": "2.9.0",
+        "report": "3.3.0",
+        "page": "2.3.1"
+      },
+      "type": "SharedResources"
+    }
+  },
+  "objects": {
+    "section": [
+      {
+        "properties": {
+          "verticalAlignment": {
+            "expr": {
+              "Literal": {
+                "Value": "'Top'"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "resourcePackages": [
+    {
+      "name": "SharedResources",
+      "type": "SharedResources",
+      "items": [
+        {
+          "name": "CY26SU05",
+          "path": "BaseThemes/CY26SU05.json",
+          "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "appointment-8295105_12807400993828770832.png",
+          "path": "appointment-8295105_12807400993828770832.png",
+          "type": "Image"
+        },
+        {
+          "name": "appolo_hospital-removebg-previ14828741643214804.png",
+          "path": "appolo_hospital-removebg-previ14828741643214804.png",
+          "type": "Image"
+        },
+        {
+          "name": "Care-Hospitals-removebg-previe14655691053974385.png",
+          "path": "Care-Hospitals-removebg-previe14655691053974385.png",
+          "type": "Image"
+        },
+        {
+          "name": "cbf32bf0a386e7282daf5316032bfe7682499950154915.jpg",
+          "path": "cbf32bf0a386e7282daf5316032bfe7682499950154915.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "cd0af474c82e8359413ce2d038a04547750376657066473.png",
+          "path": "cd0af474c82e8359413ce2d038a04547750376657066473.png",
+          "type": "Image"
+        },
+        {
+          "name": "download__1_-removebg-preview46417915789783504.png",
+          "path": "download__1_-removebg-preview46417915789783504.png",
+          "type": "Image"
+        },
+        {
+          "name": "download__2_-removebg-preview436809239725244.png",
+          "path": "download__2_-removebg-preview436809239725244.png",
+          "type": "Image"
+        },
+        {
+          "name": "download-removebg-preview6799055898546559.png",
+          "path": "download-removebg-preview6799055898546559.png",
+          "type": "Image"
+        },
+        {
+          "name": "images-removebg-preview31702820982352986.png",
+          "path": "images-removebg-preview31702820982352986.png",
+          "type": "Image"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "useStylableVisualContainerHeader": true,
+    "exportDataMode": "AllowSummarized",
+    "defaultDrillFilterOtherVisuals": true,
+    "allowChangeFilterTypes": true,
+    "useEnhancedTooltips": true,
+    "useDefaultAggregateDisplayName": true
+  },
+  "linguisticSchemaSyncVersion": 2
+}
