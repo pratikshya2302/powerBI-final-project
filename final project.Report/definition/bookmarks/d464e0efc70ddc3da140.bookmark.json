@@ -12,74 +12,7 @@
     "activeSection": "e1b5176b7be10098b890",
     "sections": {
       "e1b5176b7be10098b890": {
-        "visualContainers": {
-          "72b1f64b0b7678b10bd7": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "9515a3d677c162746372": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "57f82998d5a80bc14026": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "4fc19d9f8b432db11074": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "84f6d64fad8677303646": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "c1c23dad05709c6a3bd9": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "27dc8cc263675778112e": {
-            "singleVisual": {
-              "visualType": "shape",
-              "objects": {}
-            }
-          },
-          "a2b5dc8098681d2e0ba5": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "d39d8bf8eda6b24748a7": {
-            "singleVisual": {
-              "visualType": "actionButton",
-              "objects": {}
-            }
-          },
-          "eea77f089233e2a24405": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
-            }
-          },
-          "2b4757aee7d9b7133745": {
-            "singleVisual": {
-              "visualType": "image",
-              "objects": {}
-            }
-          }
-        },
+        "visualContainers": {},
         "visualContainerGroups": {
           "4d1702ea066b110ad587": {
             "isHidden": true
